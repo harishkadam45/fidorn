@@ -1,0 +1,41 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import type { IconName } from '@/data/solutions';
+
+const items: { icon: IconName | 'key' | 'eye' | 'server'; title: string; body: string }[] = [
+  { icon: 'lock', title: 'Encryption everywhere', body: 'TLS in transit and AES-256 at rest.' },
+  { icon: 'key', title: 'SSO & role-based access', body: 'SAML SSO, MFA and granular permissions.' },
+  { icon: 'eye', title: 'Read-only connectors', body: 'Your ERP stays the system of record.' },
+  { icon: 'server', title: 'Isolated tenant data', body: 'Customer data is logically separated.' },
+];
+---
+
+<section class="section bg-ink-950 text-ink-600 border-y border-ink-100" aria-labelledby="security-band-title">
+  <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="eyebrow text-brand-300">Security & trust</p>
+      <h2 id="security-band-title" class="mt-3 text-3xl leading-tight text-ink-900 sm:text-4xl lg:text-5xl">
+        Built for the most sensitive data in your company
+      </h2>
+      <p class="mt-5 text-base leading-relaxed sm:text-lg">
+        Financial data demands more than good intentions. Fidorn is designed around least-privilege access, full
+        logging and human approval of every AI suggestion.
+      </p>
+      <div class="mt-8">
+        <Button href="/security/" variant="white" arrow>Read about security</Button>
+      </div>
+    </div>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {
+        items.map((i) => (
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <Icon name={i.icon} class="text-brand-300" />
+            <h3 class="mt-4 text-base text-ink-900">{i.title}</h3>
+            <p class="mt-1.5 text-sm">{i.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

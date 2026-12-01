@@ -1,0 +1,35 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+
+export interface Props {
+  title?: string;
+  eyebrow?: string;
+  lede?: string;
+  steps: { title: string; body: string }[];
+}
+const {
+  title = 'From scattered data to audit-ready reports in four steps',
+  eyebrow = 'How it works',
+  lede,
+  steps,
+} = Astro.props;
+---
+
+<section class="section bg-ink-50/70" aria-labelledby="how-title">
+  <div class="container-x">
+    <SectionHeading id="how-title" eyebrow={eyebrow} title={title} lede={lede} />
+    <ol class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((s, i) => (
+          <li class="card relative p-7">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-sm font-bold text-canvas">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-5 text-lg">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

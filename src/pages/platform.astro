@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FeatureGrid from '@/components/sections/FeatureGrid.astro';
+import HowItWorks from '@/components/sections/HowItWorks.astro';
+import SecurityBand from '@/components/sections/SecurityBand.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import DashboardPreview from '@/components/islands/DashboardPreview';
+import { PLATFORM_FEATURES, HOME_STEPS } from '@/data/features';
+import { SOLUTIONS } from '@/data/solutions';
+import { howToSchema, softwareSchema } from '@/lib/schema';
+
+const breadcrumbs = [{ name: 'Platform', href: '/platform/' }];
+const comparison = [
+  ['Building the reporting pack', 'Days of copy-paste from ERP exports', 'Refreshes automatically from live data'],
+  ['Variance commentary', 'Written from scratch every month', 'AI-drafted, human-approved'],
+  ['Reconciliations', 'Line-by-line in spreadsheets', 'Auto-matched; exceptions only'],
+  ['Finding errors', 'After reports are sent', 'Flagged as entries post'],
+  ['Audit requests', 'Weeks of searching emails and drives', 'Self-serve evidence with full lineage'],
+];
+---
+
+<BaseLayout
+  title="AI Finance Platform: Reporting, Close & Audit in One Place"
+  description="Explore the Fidorn platform: finance data integration, automated reporting, AI commentary, close management and audit-ready lineage in one secure workspace."
+  breadcrumbs={breadcrumbs}
+  schema={[softwareSchema(), howToSchema('How to automate financial reporting with Fidorn', HOME_STEPS)]}
+>
+  <PageHero
+    eyebrow="The Fidorn platform"
+    title="The AI workspace for <span class='gradient-text'>modern finance teams</span>"
+    lede="Fidorn brings your data, reports, close and audit evidence together — so your team spends less time preparing numbers and more time explaining them."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section pb-0">
+    <div class="container-x grid gap-12 lg:grid-cols-2 lg:items-center [&>*]:min-w-0">
+      <AnswerBox
+        question="What does the Fidorn platform do?"
+        answer="Fidorn connects to your ERP, banks and spreadsheets, builds a unified finance data model, and uses AI to automate reporting, reconciliations and audit preparation. Finance teams review and approve the output, and every number stays traceable to its source."
+      />
+      <DashboardPreview client:visible />
+    </div>
+  </section>
+
+  <FeatureGrid eyebrow="Capabilities" title="Six capabilities. One connected workflow." features={PLATFORM_FEATURES} />
+
+  <section class="section bg-ink-50/70" aria-labelledby="compare-title">
+    <div class="container-x">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow">Before & after</p>
+        <h2 id="compare-title" class="mt-3 text-3xl sm:text-4xl lg:text-5xl">Spreadsheets vs. Fidorn</h2>
+      </div>
+      <div class="card mt-12 overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-sm sm:text-base">
+          <caption class="sr-only">Comparison of manual finance workflows and Fidorn</caption>
+          <thead class="border-b border-ink-100 bg-ink-50">
+            <tr>
+              <th scope="col" class="p-4 font-semibold text-ink-900 sm:p-5">Task</th>
+              <th scope="col" class="p-4 font-semibold text-ink-900 sm:p-5">Manual / spreadsheets</th>
+              <th scope="col" class="p-4 font-semibold text-brand-700 sm:p-5">With Fidorn</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ink-100">
+            {
+              comparison.map(([task, before, after]) => (
+                <tr>
+                  <th scope="row" class="p-4 font-semibold text-ink-900 sm:p-5">{task}</th>
+                  <td class="p-4 text-ink-500 sm:p-5">{before}</td>
+                  <td class="p-4 sm:p-5">
+                    <span class="flex items-start gap-2 text-ink-800">
+                      <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand-500" />
+                      {after}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <HowItWorks steps={HOME_STEPS} />
+
+  <section class="section" aria-labelledby="solutions-links">
+    <div class="container-x">
+      <h2 id="solutions-links" class="text-center text-3xl sm:text-4xl">Explore by use case</h2>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SOLUTIONS.map((s) => (
+            <a href={`/solutions/${s.slug}/`} class="card group p-6 transition-all hover:-translate-y-1 hover:border-brand-200">
+              <Icon name={s.icon} class="text-brand-600" />
+              <h3 class="mt-4 text-lg">{s.name}</h3>
+              <p class="mt-1.5 text-sm">{s.lede}</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                Learn more <Icon name="arrow" size={16} class="transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <SecurityBand />
+  <div class="pt-16 sm:pt-20 lg:pt-28"><CtaBand /></div>
+</BaseLayout>

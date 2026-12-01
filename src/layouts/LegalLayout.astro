@@ -1,0 +1,24 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  path: string;
+  updated: string;
+}
+const { title, description, path, updated } = Astro.props;
+const breadcrumbs = [{ name: title, href: path }];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
+  <article class="container-x py-10 sm:py-14">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, ...breadcrumbs]} />
+    <div class="mx-auto mt-10 max-w-3xl">
+      <h1 class="text-4xl sm:text-5xl">{title}</h1>
+      <p class="mt-4 text-sm text-ink-500">Last updated: <time datetime={updated}>{updated}</time></p>
+      <div class="prose-fidorn mt-8"><slot /></div>
+    </div>
+  </article>
+</BaseLayout>

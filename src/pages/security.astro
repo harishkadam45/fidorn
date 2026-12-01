@@ -1,0 +1,63 @@
+---
+/** TODO(client): confirm every control and certification listed here before launch. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FeatureGrid from '@/components/sections/FeatureGrid.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { faqSchema } from '@/lib/schema';
+import type { IconName } from '@/data/solutions';
+
+const breadcrumbs = [{ name: 'Security', href: '/security/' }];
+
+const controls: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'lock', title: 'Encryption', body: 'All data is encrypted in transit with TLS 1.2+ and at rest with AES-256.' },
+  { icon: 'users', title: 'Access control', body: 'SAML single sign-on, MFA and role-based permissions down to entity and report level.' },
+  { icon: 'file', title: 'Complete audit logging', body: 'Every view, edit, approval and export is logged with user and timestamp.' },
+  { icon: 'link', title: 'Read-only integrations', body: 'Connectors use least-privilege, read-only scopes wherever the source system allows.' },
+  { icon: 'spark', title: 'Responsible AI', body: 'Customer data is not used to train shared models. AI output is always reviewed by a person.' },
+  { icon: 'shield', title: 'Compliance programme', body: 'Controls are designed around SOC 2 and GDPR requirements. Request our security pack for details.' },
+];
+
+const faqs = [
+  {
+    q: 'Is my financial data used to train AI models?',
+    a: 'No. Your data is used only to provide the Fidorn service to your organisation and is not used to train shared AI models.',
+  },
+  {
+    q: 'Where is customer data hosted?',
+    a: 'Fidorn runs on major cloud infrastructure providers. Contact us for current hosting regions and data residency options.',
+  },
+  {
+    q: 'Can we run a security review before buying?',
+    a: 'Yes. We share our security documentation and answer security questionnaires as part of the evaluation process.',
+  },
+];
+---
+
+<BaseLayout
+  title="Security & Trust: How Fidorn Protects Financial Data"
+  description="How Fidorn protects your financial data: encryption, SSO and role-based access, read-only connectors, full audit logging and responsible AI practices."
+  breadcrumbs={breadcrumbs}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero
+    eyebrow="Security & trust"
+    title="Security built for <span class='gradient-text'>financial data</span>"
+    lede="Finance teams trust Fidorn with their most sensitive numbers. Here’s how we protect them."
+    breadcrumbs={breadcrumbs}
+  />
+  <section class="section pb-0">
+    <div class="container-x">
+      <AnswerBox
+        class="mx-auto max-w-4xl"
+        question="Is Fidorn secure for financial data?"
+        answer="Yes. Fidorn encrypts data in transit and at rest, supports SSO, MFA and role-based access, uses read-only connectors where possible, logs every action and never uses customer data to train shared AI models."
+      />
+    </div>
+  </section>
+  <FeatureGrid eyebrow="Controls" title="Defence in depth, by default" features={controls} />
+  <FaqSection faqs={faqs} title="Security FAQs" />
+  <CtaBand title="Need our security pack?" lede="Talk to our team and we’ll share documentation and answer your security questionnaire." />
+</BaseLayout>

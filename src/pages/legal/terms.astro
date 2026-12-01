@@ -1,0 +1,20 @@
+---
+/** TODO(client): placeholder text — must be replaced/reviewed by legal counsel before launch. */
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<LegalLayout
+  title="Terms of Service"
+  description="The terms that govern use of the Fidorn website."
+  path="/legal/terms/"
+  updated="2026-12-01"
+>
+  <p><strong>Placeholder:</strong> these terms are a template and must be reviewed by legal counsel before publication.</p>
+  <h2>Use of this website</h2>
+  <p>This website is provided by {SITE.legalName} for information about our products. Content may change without notice.</p>
+  <h2>Platform terms</h2>
+  <p>Use of the Fidorn platform is governed by the subscription agreement signed with each customer.</p>
+  <h2>Contact</h2>
+  <p>Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalLayout>

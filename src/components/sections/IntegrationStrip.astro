@@ -1,0 +1,26 @@
+---
+import { INTEGRATIONS } from '@/data/integrations';
+const names = INTEGRATIONS.map((i) => i.name);
+---
+
+<section class="border-y border-ink-100 bg-ink-50/60 py-10" aria-labelledby="integrations-strip">
+  <div class="container-x">
+    <h2 id="integrations-strip" class="text-center text-sm font-semibold text-ink-500">
+      Works with the finance systems you already use
+    </h2>
+  </div>
+  <div class="relative mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+    <ul class="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
+      {
+        [...names, ...names].map((n, i) => (
+          <li
+            aria-hidden={i >= names.length ? 'true' : undefined}
+            class="rounded-full border border-ink-100 bg-surface px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-ink-700 shadow-card"
+          >
+            {n}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

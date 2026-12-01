@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { INTEGRATIONS, INTEGRATION_CATEGORIES } from '@/data/integrations';
+import { getSolution } from '@/data/solutions';
+import { faqSchema } from '@/lib/schema';
+
+const breadcrumbs = [{ name: 'Integrations', href: '/integrations/' }];
+const faqs = getSolution('data-integration')?.faqs ?? [];
+---
+
+<BaseLayout
+  title="Integrations: Connect Your ERP, Banks & Spreadsheets"
+  description="Fidorn integrates with ERP and accounting systems, banks, billing, payroll, CRM, Excel and Google Sheets to give finance one governed source of truth."
+  breadcrumbs={breadcrumbs}
+  pageType="CollectionPage"
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero
+    eyebrow="Integrations"
+    title="Connect every system <span class='gradient-text'>your numbers live in</span>"
+    lede="Pre-built, read-only connectors bring ledger, bank, billing, payroll and spreadsheet data into one model — no data engineering required."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section pb-0">
+    <div class="container-x">
+      <AnswerBox
+        class="mx-auto max-w-4xl"
+        question="What can Fidorn integrate with?"
+        answer="Fidorn integrates with ERP and accounting systems, bank feeds and payment processors, billing, payroll and CRM tools, data warehouses, and Excel or Google Sheets files. Connections are read-only by default, so your ERP remains the system of record."
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-label="Integration directory">
+    <div class="container-x space-y-12">
+      {
+        INTEGRATION_CATEGORIES.map((cat) => (
+          <div>
+            <h2 class="text-xl sm:text-2xl">{cat}</h2>
+            <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              {INTEGRATIONS.filter((i) => i.category === cat).map((i) => (
+                <li class="card flex items-center gap-3 p-4 sm:p-5">
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-bold text-brand-700">
+                    {i.name.slice(0, 2)}
+                  </span>
+                  <span class="font-semibold text-ink-900">{i.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="rounded-2xl border border-dashed border-ink-200 p-6 text-center">
+        Don’t see your system? Fidorn also supports file-based and API imports.
+        <a href="/contact/" class="font-semibold text-brand-700 underline underline-offset-4">Ask about a connector</a>.
+      </p>
+    </div>
+  </section>
+
+  <FaqSection faqs={faqs} title="Integration FAQs" />
+  <CtaBand />
+</BaseLayout>

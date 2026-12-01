@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import IntegrationStrip from '@/components/sections/IntegrationStrip.astro';
+import Pillars from '@/components/sections/Pillars.astro';
+import HowItWorks from '@/components/sections/HowItWorks.astro';
+import FeatureGrid from '@/components/sections/FeatureGrid.astro';
+import Personas from '@/components/sections/Personas.astro';
+import SecurityBand from '@/components/sections/SecurityBand.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { SITE } from '@/config/site';
+import { GENERAL_FAQS } from '@/data/faqs';
+import { HOME_STEPS, PLATFORM_FEATURES } from '@/data/features';
+import { faqSchema, howToSchema, softwareSchema } from '@/lib/schema';
+
+const faqs = GENERAL_FAQS.slice(0, 5);
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  schema={[softwareSchema(), faqSchema(faqs), howToSchema('How Fidorn automates financial reporting', HOME_STEPS)]}
+>
+  <Hero />
+  <IntegrationStrip />
+
+  <div class="container-x pt-16 sm:pt-20">
+    <AnswerBox
+      class="mx-auto max-w-4xl"
+      question="What is Fidorn?"
+      answer={SITE.definition +
+        ' It connects to your existing ERP and data sources, automates reporting and reconciliations, and links every number to its source for auditors.'}
+      points={[
+        'Automated management and board reporting',
+        'ERP, bank and spreadsheet integration',
+        'AI reconciliations and anomaly detection',
+        'Number-to-source audit trail',
+      ]}
+    />
+  </div>
+
+  <Pillars />
+  <HowItWorks steps={HOME_STEPS} />
+  <FeatureGrid
+    eyebrow="The platform"
+    title="Everything your finance team needs, in one place"
+    lede="Fidorn replaces the patchwork of exports, spreadsheets and email threads between your systems and your reports."
+    features={PLATFORM_FEATURES}
+  />
+  <SecurityBand />
+  <Personas />
+  <FaqSection faqs={faqs} />
+  <CtaBand />
+</BaseLayout>

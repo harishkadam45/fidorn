@@ -1,0 +1,44 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import DashboardPreview from '@/components/islands/DashboardPreview';
+---
+
+<section class="relative overflow-hidden" aria-labelledby="hero-title">
+  <!-- decorative background -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-brand-100/70 blur-3xl"></div>
+  </div>
+
+  <div class="container-x pt-14 pb-16 sm:pt-20 lg:pt-24 lg:pb-24">
+    <div class="mx-auto max-w-4xl text-center animate-fade-up">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-surface px-4 py-1.5 text-xs font-semibold text-brand-700 shadow-card sm:text-sm"
+      >
+        <span class="inline-block h-2 w-2 rounded-full bg-brand-600"></span>
+        AI for finance teams
+      </p>
+      <h1 id="hero-title" class="mt-6 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl xl:text-7xl">
+        Financial reports in hours.<br class="hidden sm:block" />
+        <span class="gradient-text">Audit-ready every day.</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed sm:text-lg lg:text-xl" data-speakable>
+        Fidorn connects your ERP, banks and spreadsheets, automates reporting and reconciliations, and links every
+        number to its source — so your finance team closes faster and walks into every audit prepared.
+      </p>
+      <div class="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <Button href="/contact/" size="lg" arrow>Book a demo</Button>
+        <Button href="/platform/" size="lg" variant="secondary">Explore the platform</Button>
+      </div>
+      <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ink-500">
+        <li class="flex items-center gap-1.5"><Icon name="check" size={16} class="text-brand-500" /> Read-only ERP access</li>
+        <li class="flex items-center gap-1.5"><Icon name="check" size={16} class="text-brand-500" /> Human-approved AI</li>
+        <li class="flex items-center gap-1.5"><Icon name="check" size={16} class="text-brand-500" /> Full audit trail</li>
+      </ul>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-5xl lg:mt-20">
+      <DashboardPreview client:visible />
+    </div>
+  </div>
+</section>

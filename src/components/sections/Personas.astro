@@ -1,0 +1,63 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/data/solutions';
+
+const personas: { role: string; icon: IconName; need: string; gets: string[] }[] = [
+  {
+    role: 'CFOs',
+    icon: 'chart',
+    need: 'Trusted numbers for the board, faster.',
+    gets: ['Board packs on demand', 'One version of the truth', 'Lower audit risk'],
+  },
+  {
+    role: 'Controllers',
+    icon: 'calendar',
+    need: 'A shorter, calmer close.',
+    gets: ['Auto-reconciliations', 'Close checklist & sign-offs', 'Anomaly alerts'],
+  },
+  {
+    role: 'FP&A teams',
+    icon: 'report',
+    need: 'Time for analysis, not formatting.',
+    gets: ['Self-refreshing reports', 'AI variance commentary', 'Drill-down to source'],
+  },
+  {
+    role: 'Auditors',
+    icon: 'search',
+    need: 'Complete evidence without chasing.',
+    gets: ['Read-only workspace', 'Number-to-source lineage', 'Logged approvals'],
+  },
+];
+---
+
+<section class="section" aria-labelledby="personas-title">
+  <div class="container-x">
+    <SectionHeading
+      id="personas-title"
+      eyebrow="Built for the whole finance function"
+      title="One platform, every role in the close"
+    />
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        personas.map((p) => (
+          <article class="card p-7">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500 text-canvas">
+              <Icon name={p.icon} size={22} />
+            </span>
+            <h3 class="mt-5 text-lg">For {p.role}</h3>
+            <p class="mt-1.5 text-sm">{p.need}</p>
+            <ul class="mt-5 space-y-2.5 border-t border-ink-100 pt-5 text-sm">
+              {p.gets.map((g) => (
+                <li class="flex items-center gap-2 text-ink-800">
+                  <Icon name="check" size={16} class="text-brand-500" />
+                  {g}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

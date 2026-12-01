@@ -1,0 +1,26 @@
+---
+/** TODO(client): placeholder text — must be replaced/reviewed by legal counsel before launch. */
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description="How Fidorn collects, uses and protects personal data on this website and in the Fidorn platform."
+  path="/legal/privacy/"
+  updated="2026-12-01"
+>
+  <p><strong>Placeholder:</strong> this policy is a template and must be reviewed by legal counsel before publication.</p>
+  <h2>Who we are</h2>
+  <p>{SITE.legalName} (“Fidorn”, “we”) provides an AI platform for finance teams. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <h2>Data we collect</h2>
+  <ul>
+    <li>Information you submit through forms, such as your name, work email, company and role.</li>
+    <li>Basic, privacy-friendly usage analytics about how this website is used.</li>
+    <li>Customer data processed in the platform on behalf of our customers, under a data processing agreement.</li>
+  </ul>
+  <h2>How we use it</h2>
+  <p>To respond to enquiries, provide and improve our services, and meet legal obligations. We do not sell personal data.</p>
+  <h2>Your rights</h2>
+  <p>Depending on where you live, you may have rights to access, correct, delete or restrict use of your personal data. Email us to exercise them.</p>
+</LegalLayout>

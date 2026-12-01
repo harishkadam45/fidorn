@@ -1,0 +1,76 @@
+---
+/** TODO(client): add founders/team, investors and real company story. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import AnswerBox from '@/components/sections/AnswerBox.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { SITE } from '@/config/site';
+import type { IconName } from '@/data/solutions';
+
+const breadcrumbs = [{ name: 'About', href: '/about/' }];
+const values: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'check', title: 'Accuracy first', body: 'Numbers come from source systems. AI assists; people approve.' },
+  { icon: 'search', title: 'Radical traceability', body: 'If you can’t trace a number to its source, you can’t trust it.' },
+  { icon: 'users', title: 'Built with finance', body: 'We design every workflow with controllers, CFOs and auditors.' },
+  { icon: 'lock', title: 'Security by default', body: 'Least privilege, full logging and encryption everywhere.' },
+];
+---
+
+<BaseLayout
+  title="About Fidorn: AI for Finance Teams"
+  description="Fidorn is building the AI platform finance teams use to report faster, connect their systems and stay audit-ready. Learn about our mission and values."
+  pageType="AboutPage"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="About Fidorn"
+    title="We give finance teams their <span class='gradient-text'>time back</span>"
+    lede="Finance teams spend too much of every month moving numbers between systems. Fidorn exists to automate that work — without ever compromising on accuracy or auditability."
+    breadcrumbs={breadcrumbs}
+    cta={false}
+  />
+
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="prose-fidorn">
+        <h2 class="!mt-0">Our mission</h2>
+        <p>
+          Every finance leader we speak to describes the same month: days of exporting, reconciling and formatting
+          before anyone can analyse what the numbers actually mean. Then, once a year, the audit brings weeks of
+          searching for evidence that should have been captured all along.
+        </p>
+        <p>
+          We started {SITE.name} to fix that. Our platform connects the systems finance already relies on, automates
+          the repetitive work with AI, and keeps a complete trail from every reported number back to its source.
+        </p>
+        <p>
+          The result: reports in hours, a calmer close and an audit that’s ready whenever your auditors are.
+        </p>
+      </div>
+      <AnswerBox
+        question="Who is behind Fidorn?"
+        answer={`${SITE.definition} The team combines experience in finance, accounting and AI product engineering.`}
+      />
+    </div>
+  </section>
+
+  <section class="section bg-ink-50/70" aria-labelledby="values-title">
+    <div class="container-x">
+      <h2 id="values-title" class="text-center text-3xl sm:text-4xl">What we believe</h2>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((v) => (
+            <div class="card p-7">
+              <Icon name={v.icon} class="text-brand-600" />
+              <h3 class="mt-4 text-lg">{v.title}</h3>
+              <p class="mt-1.5 text-sm">{v.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="pt-16 sm:pt-20 lg:pt-28"><CtaBand /></div>
+</BaseLayout>

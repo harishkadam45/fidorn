@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { GENERAL_FAQS } from '@/data/faqs';
+import { SOLUTIONS } from '@/data/solutions';
+import { faqSchema } from '@/lib/schema';
+
+const breadcrumbs = [{ name: 'FAQ', href: '/faq/' }];
+const solutionFaqs = SOLUTIONS.flatMap((s) => s.faqs);
+const all = [...GENERAL_FAQS, ...solutionFaqs];
+---
+
+<BaseLayout
+  title="Fidorn FAQ: AI Financial Reporting & Audit Readiness"
+  description="Answers to common questions about Fidorn: what it is, how the AI works, integrations, security, audit readiness, onboarding and pricing."
+  breadcrumbs={breadcrumbs}
+  schema={[faqSchema(all)]}
+>
+  <PageHero
+    eyebrow="FAQ"
+    title="Questions finance teams ask us"
+    lede="Straight answers about Fidorn, our AI, integrations, security and getting started."
+    breadcrumbs={breadcrumbs}
+    cta={false}
+  />
+  <FaqSection faqs={GENERAL_FAQS} title="About Fidorn" eyebrow="General" id="general" />
+  {
+    SOLUTIONS.map((s) => (
+      <FaqSection faqs={s.faqs} title={s.name} eyebrow="Solutions" id={s.slug} />
+    ))
+  }
+  <CtaBand />
+</BaseLayout>

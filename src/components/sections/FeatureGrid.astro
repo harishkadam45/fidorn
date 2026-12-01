@@ -1,0 +1,35 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/data/solutions';
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  features: { icon: IconName; title: string; body: string }[];
+  columns?: 2 | 3;
+}
+const { eyebrow, title, lede, features, columns = 3 } = Astro.props;
+---
+
+<section class="section" aria-label={title.replace(/<[^>]+>/g, '')}>
+  <div class="container-x">
+    <SectionHeading eyebrow={eyebrow} title={title} lede={lede} />
+    <div class:list={['mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3']}>
+      {
+        features.map((f) => (
+          <div class="flex gap-4">
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <Icon name={f.icon} size={22} />
+            </span>
+            <div>
+              <h3 class="text-lg">{f.title}</h3>
+              <p class="mt-1.5 leading-relaxed">{f.body}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
